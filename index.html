@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园幽魂夜封印之战 - 超自然身份档案</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="shadow-particles"></div>
+        <div class="mist-layers"></div>
+        <div class="gothic-ornaments"></div>
+    </div>
+
+    <!-- 封面界面 -->
+    <section class="cover-section" id="coverSection">
+        <div class="cover-container">
+            <div class="cover-background">
+                <div class="cover-overlay"></div>
+            </div>
+            <div class="cover-content">
+                <h1 class="cover-title">校园幽魂夜封印之战</h1>
+                <p class="cover-subtitle">超自然身份档案 · 古旧图书馆的禁忌封印</p>
+                <div class="cover-image-container">
+                    <img src="封面.png" alt="封印之书" class="cover-image">
+                    <div class="cover-image-overlay"></div>
+                </div>
+                <div class="cover-effects">
+                    <div class="floating-runes"></div>
+                    <div class="mystical-particles"></div>
+                    <div class="gothic-ornaments"></div>
+                </div>
+                <div class="cover-name-input">
+                    <input type="text" id="userNameCover" placeholder="输入你的姓名..." maxlength="20" />
+                    <div class="cover-name-hint">你的名字将显示在身份档案中</div>
+                </div>
+                <button id="startRitualBtn" class="cover-start-btn">
+                    <span class="btn-text">开始封印抽取仪式</span>
+                    <div class="btn-glow"></div>
+                </button>
+                <p class="cover-warning">警告：一旦开始，将无法回头</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主界面（初始隐藏） -->
+    <div id="mainInterface" style="display: none;">
+
+    <!-- 问卷部分 -->
+    <section class="quiz-section" id="quizSection">
+        <div class="quiz-container">
+                <div class="quiz-border-frame">
+                    <img src="边框.png" alt="封印边框" class="border-image">
+                    <div class="quiz-content-area">
+                        <h2 class="quiz-title">封印识别仪式</h2>
+                        <p class="quiz-subtitle">回答禁忌问题，揭示你在幽魂夜中的真实身份</p>
+                        
+                        <div class="quiz-questions" id="quizQuestions">
+                            <!-- 问题将通过JavaScript动态生成 -->
+                        </div>
+                        
+                        <div class="quiz-navigation">
+                            <button id="prevBtn" class="quiz-btn quiz-prev" style="display: none;">上一题</button>
+                            <span class="quiz-progress" id="quizProgress">1 / 4</span>
+                            <button id="nextBtn" class="quiz-btn quiz-next">下一题</button>
+                            <button id="getResultBtn" class="quiz-btn quiz-result" style="display: none;">揭示封印身份</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <main class="container">
+        <section class="generator-section">
+            <div class="mode-selection">
+                <button id="quizModeBtn" class="mode-btn mode-active">封印识别仪式</button>
+                <button id="randomModeBtn" class="mode-btn">随机封印觉醒</button>
+            </div>
+            <div class="input-area" id="randomInputArea" style="display: none;">
+                <input type="text" id="userName" placeholder="输入你的姓名..." maxlength="20">
+                <button id="generateBtn" class="generate-btn">觉醒封印身份</button>
+            </div>
+        </section>
+
+        <section class="card-display" id="cardDisplay">
+            <div class="identity-card" id="identityCard">
+                <div class="card-background" id="cardBackground"></div>
+                <div class="card-header">
+                    <div class="card-title">超自然身份档案</div>
+                    <div class="card-date" id="cardDate"></div>
+                </div>
+                
+                <div class="card-content">
+                    <!-- 角色图标 - 左上角明显位置 -->
+                    <div class="character-icon-badge" id="characterIconBadge">
+                        <img id="characterIcon" class="character-icon-small" alt="角色图标" style="display: none;">
+                        <div class="icon-badge-placeholder" id="iconBadgePlaceholder" style="display: none;">
+                            <div class="badge-loading">⚡</div>
+                        </div>
+                    </div>
+                    
+                    <div class="character-info">
+                        <div class="character-name" id="characterName"></div>
+                        <div class="character-title" id="characterTitle"></div>
+                        <div class="character-faction" id="characterFaction"></div>
+                        <div class="character-description" id="characterDescription"></div>
+                    </div>
+                    
+                    <div class="character-skills">
+                        <h3>特殊技能</h3>
+                        <div class="skill-list" id="skillList"></div>
+                        <div class="skill-descriptions" id="skillDescriptions"></div>
+                    </div>
+                    
+                    <div class="character-interactions" id="characterInteractions" style="display: none;">
+                        <h3>角色互动</h3>
+                        <div class="interaction-list" id="interactionList"></div>
+                    </div>
+                    
+                    <div class="campus-role-section">
+                        <h3>校园身份</h3>
+                        <div class="campus-role" id="campusRole"></div>
+                    </div>
+                    
+                    </div>
+                
+                <div class="card-footer" style="display: none;">
+                    <div class="halloween-icons"></div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="downloadBtn" class="download-btn">下载档案</button>
+                <button id="shareBtn" class="share-btn">分享封印</button>
+            </div>
+        </section>
+    </main>
+    </div>
+
+    <footer class="main-footer" style="display: none;">
+        <p>档案编号：超自然-2024-封印</p>
+    </footer>
+
+    <!-- 音效 -->
+    <audio id="spookySound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+    <script src="validation.js"></script>
+</body>
+</html>

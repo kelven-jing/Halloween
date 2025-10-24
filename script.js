@@ -421,8 +421,15 @@ async function displayIdentityCard(elements) {
             cardBackground.style.backgroundSize = 'cover';
             cardBackground.style.backgroundPosition = 'center';
             cardBackground.style.backgroundRepeat = 'no-repeat';
-            cardBackground.style.opacity = '0.6';
-            cardBackground.style.filter = 'brightness(0.8) contrast(1.2) saturate(1.1)';
+            // 不同角色可定制背景透明度：巫师略更不透明
+            const roleBgOpacity = {
+                1: '0.75', // 巫师
+                2: '0.6',  // 狼人
+                3: '0.6',  // 幽灵
+                4: '0.88', // 图书馆守卫（再提高一点）
+            };
+            cardBackground.style.opacity = roleBgOpacity[currentCharacter?.id] || '0.7';
+            cardBackground.style.filter = 'brightness(0.85) contrast(1.2) saturate(1.1)';
             console.log('背景图片设置完成:', imagePath);
             
             // 测试背景是否生效
@@ -436,6 +443,45 @@ async function displayIdentityCard(elements) {
                 hasImageUrl: !!currentCharacter.imageUrl,
                 imageUrl: currentCharacter.imageUrl
             });
+        }
+
+        // 根据角色配对身份展示背景图
+        const identityCard = document.getElementById('identityCard');
+        if (identityCard) {
+            const roleCardBackgrounds = {
+                1: "巫师身份展示背景图.png",
+                2: "狼人身份展示背景图.png",
+                3: "幽灵身份展示背景图.png",
+                4: "图书馆守卫身份展示背景图.png",
+            };
+            const cardBg = roleCardBackgrounds[currentCharacter?.id];
+            if (cardBg) {
+                identityCard.style.background = `url('${cardBg}') center/cover no-repeat`;
+            } else {
+                identityCard.style.background = '';
+            }
+        }
+
+        // 根据角色切换页面整体（body）背景为对应身份展示背景图
+        const rolePageBackgrounds = {
+            1: "巫师身份展示背景图.png",
+            2: "狼人身份展示背景图.png",
+            3: "幽灵身份展示背景图.png",
+            4: "图书馆守卫身份展示背景图.png",
+        };
+        const pageBg = rolePageBackgrounds[currentCharacter?.id];
+        if (pageBg) {
+            document.body.style.background = `url('${pageBg}') center/cover no-repeat fixed`;
+            document.body.style.backgroundAttachment = 'fixed';
+            // 隐藏紫色背景的装饰层，以突出角色专属背景
+            const bgEffects = document.querySelector('.background-effects');
+            if (bgEffects) bgEffects.style.display = 'none';
+        } else {
+            // 恢复默认紫色背景（由CSS控制）
+            document.body.style.background = '';
+            document.body.style.backgroundAttachment = '';
+            const bgEffects = document.querySelector('.background-effects');
+            if (bgEffects) bgEffects.style.display = '';
         }
         
         // 更新文本内容 - 只保留名字和阵营
@@ -966,12 +1012,22 @@ function switchMode(mode, elements) {
         if (elements.quizSection) elements.quizSection.style.display = 'block';
         if (elements.randomInputArea) elements.randomInputArea.style.display = 'none';
         if (elements.cardDisplay) elements.cardDisplay.style.display = 'none';
+        // 问答模式：将页面背景切换为问题背景并隐藏紫色装饰层
+        document.body.style.background = "url('问题部分展示背景.png') center/cover no-repeat fixed";
+        document.body.style.backgroundAttachment = 'fixed';
+        const bgEffects = document.querySelector('.background-effects');
+        if (bgEffects) bgEffects.style.display = 'none';
     } else {
         if (elements.quizModeBtn) elements.quizModeBtn.classList.remove('mode-active');
         if (elements.randomModeBtn) elements.randomModeBtn.classList.add('mode-active');
         if (elements.quizSection) elements.quizSection.style.display = 'none';
         if (elements.randomInputArea) elements.randomInputArea.style.display = 'block';
         if (elements.cardDisplay) elements.cardDisplay.style.display = 'none';
+        // 非问答模式：恢复默认紫色背景与装饰层，由CSS控制
+        document.body.style.background = '';
+        document.body.style.backgroundAttachment = '';
+        const bgEffects = document.querySelector('.background-effects');
+        if (bgEffects) bgEffects.style.display = '';
     }
 }
 
